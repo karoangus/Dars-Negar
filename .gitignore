@@ -2,10 +2,9 @@
 node_modules
 .npm
 
-# Production build
+# Production build intermediates
 dist
 dist-ssr
-build
 *.tsbuildinfo
 
 # Logs & OS
