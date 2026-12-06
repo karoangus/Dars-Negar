@@ -1,0 +1,181 @@
+import historyLesson6Html from './challenges/history-10-lesson-6.html?raw';
+import sociologyLesson1Html from './challenges/sociology-10-lesson-1.html?raw';
+import economicsChapter1Html from './challenges/economics-10-chapter-1.html?raw';
+import starterTemplateHtml from './challenges/starter-template.html?raw';
+import type { Category, Challenge } from '../domain/models';
+import { buildHtmlAsset } from '../services/htmlValidator';
+
+export const STARTER_TEMPLATE_HTML = starterTemplateHtml;
+
+export function createSeedCategories(): Category[] {
+  const now = '2026-12-01T08:00:00.000Z';
+  return [
+    {
+      id: 'cat-middle-1',
+      name: 'متوسطه اول',
+      slug: 'متوسطه-اول',
+      group: 'level',
+      description: 'پایه‌های هفتم، هشتم و نهم دوره اول متوسطه',
+      color: 'indigo',
+      order: 1,
+      isDefaultSeed: true,
+      createdAt: now,
+    },
+    {
+      id: 'cat-middle-2',
+      name: 'متوسطه دوم',
+      slug: 'متوسطه-دوم',
+      group: 'level',
+      description: 'پایه‌های دهم، یازدهم و دوازدهم دوره دوم متوسطه',
+      color: 'emerald',
+      order: 2,
+      isDefaultSeed: true,
+      createdAt: now,
+    },
+    {
+      id: 'cat-humanities',
+      name: 'رشته علوم انسانی',
+      slug: 'رشته-علوم-انسانی',
+      group: 'field',
+      description: 'دروس تخصصی تاریخ، جامعه‌شناسی، اقتصاد، منطق، فلسفه و ادبیات',
+      color: 'mediterranean',
+      order: 3,
+      isDefaultSeed: true,
+      createdAt: now,
+    },
+    {
+      id: 'cat-experimental',
+      name: 'رشته تجربی',
+      slug: 'رشته-تجربی',
+      group: 'field',
+      description: 'دروس زیست‌شناسی، شیمی، فیزیک و زمین‌شناسی',
+      color: 'emerald',
+      order: 4,
+      isDefaultSeed: true,
+      createdAt: now,
+    },
+    {
+      id: 'cat-math',
+      name: 'رشته ریاضی',
+      slug: 'رشته-ریاضی',
+      group: 'field',
+      description: 'دروس حسابان، هندسه، گسسته، آمار و فیزیک',
+      color: 'indigo',
+      order: 5,
+      isDefaultSeed: true,
+      createdAt: now,
+    },
+    {
+      id: 'cat-other',
+      name: 'سایر رشته‌ها',
+      slug: 'سایر-رشته-ها',
+      group: 'field',
+      description: 'دروس عمومی، فنی‌وحرفه‌ای، کاردانش و مهارت‌های میان‌رشته‌ای',
+      color: 'amber',
+      order: 6,
+      isDefaultSeed: true,
+      createdAt: now,
+    },
+  ];
+}
+
+export function createSeedChallenges(): Challenge[] {
+  return [
+    {
+      id: 'ch-history-10-l6',
+      title: 'رازهای مدیترانه: یونان و روم باستان',
+      slug: 'history-10-lesson-6',
+      subject: 'تاریخ ۱',
+      grade: 'پایه دهم',
+      field: 'علوم انسانی',
+      chapter: 'درس ششم',
+      description:
+        'کاوش مرحله‌به‌مرحله در جغرافیا، سیاست، فلسفه و فرهنگ یونان و روم باستان همراه با ۴ تالار موضوعی، آزمون ۲۰ سؤالی هوشمند (از بانک ۶۴ سؤالی) و کارنامه تحلیلی.',
+      designer: 'ماژول مستقل درس‌نگار',
+      thumbnail: '',
+      coverPreset: 'mediterranean',
+      difficulty: 'medium',
+      questionCount: 20,
+      questionBank: {
+        bankId: 'embedded-history-10-l6',
+        estimatedQuestions: 64,
+        topics: [
+          'یونان؛ از پیدایش تا اسکندر',
+          'میراث تمدنی یونان',
+          'روم؛ از جمهوری تا امپراتوری',
+          'جامعه و فرهنگ روم',
+        ],
+        supportsCentralAnalytics: false,
+      },
+      categoryIds: ['cat-middle-2', 'cat-humanities'],
+      tags: ['تاریخ دهم', 'یونان باستان', 'امپراتوری روم', 'درس ششم', 'آزمون تعاملی'],
+      htmlFile: buildHtmlAsset('history-10-lesson-6.html', historyLesson6Html),
+      featured: true,
+      isDemoInfrastructure: false,
+      createdAt: '2026-12-04T09:30:00.000Z',
+      updatedAt: '2026-12-06T10:00:00.000Z',
+      published: true,
+      version: 1,
+    },
+    {
+      id: 'ch-sociology-10-l1',
+      title: 'جامعه‌شناسی دهم — درس اول (چالش آزمایشی زیرساخت)',
+      slug: 'sociology-10-lesson-1',
+      subject: 'جامعه‌شناسی ۱',
+      grade: 'پایه دهم',
+      field: 'علوم انسانی',
+      chapter: 'درس اول',
+      description:
+        'نمونه آزمایشی جهت تست اجرای ماژولار، هماهنگی خودکار تم تاریک/روشن و ارسال امن نتیجه آزمون از طریق قرارداد ارتباطی darsnegar-bridge v1.0 (فاقد درسنامه واقعی).',
+      designer: 'واحد تست زیرساخت درس‌نگار',
+      thumbnail: '',
+      coverPreset: 'sociology',
+      difficulty: 'easy',
+      questionCount: 3,
+      questionBank: {
+        estimatedQuestions: 3,
+        topics: ['کنش انسانی', 'کنش اجتماعی'],
+        supportsCentralAnalytics: true,
+      },
+      categoryIds: ['cat-middle-2', 'cat-humanities'],
+      tags: ['جامعه‌شناسی دهم', 'درس اول', 'تست زیرساخت', 'Bridge v1.0'],
+      htmlFile: buildHtmlAsset('sociology-10-lesson-1.html', sociologyLesson1Html),
+      featured: true,
+      isDemoInfrastructure: true,
+      createdAt: '2026-12-05T14:15:00.000Z',
+      updatedAt: '2026-12-05T14:15:00.000Z',
+      published: true,
+      version: 1,
+    },
+    {
+      id: 'ch-economics-10-ch1',
+      title: 'اقتصاد دهم — فصل اول (چالش آزمایشی زیرساخت)',
+      slug: 'economics-10-chapter-1',
+      subject: 'اقتصاد',
+      grade: 'پایه دهم',
+      field: 'علوم انسانی',
+      chapter: 'فصل اول',
+      description:
+        'ماژول آزمایشی شامل شبیه‌ساز تعاملی بودجه، آزمونک نمونه و دکمه «تست زنده ایزوله‌سازی Sandbox» برای بررسی امنیت محیط اجرا (صرفاً جهت نمایش عملکرد سیستم).',
+      designer: 'واحد تست زیرساخت درس‌نگار',
+      thumbnail: '',
+      coverPreset: 'economics',
+      difficulty: 'hard',
+      questionCount: 3,
+      questionBank: {
+        estimatedQuestions: 3,
+        topics: ['هزینه فرصت', 'تخصیص منابع'],
+        supportsCentralAnalytics: true,
+      },
+      categoryIds: ['cat-middle-2', 'cat-humanities'],
+      tags: ['اقتصاد دهم', 'فصل اول', 'شبیه‌ساز', 'تست امنیت Sandbox'],
+      htmlFile: buildHtmlAsset('economics-10-chapter-1.html', economicsChapter1Html),
+      featured: true,
+      isDemoInfrastructure: true,
+      createdAt: '2026-12-06T11:45:00.000Z',
+      updatedAt: '2026-12-06T11:45:00.000Z',
+      published: true,
+      version: 1,
+    },
+  ];
+}

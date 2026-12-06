@@ -1,0 +1,22 @@
+# Dependencies
+node_modules
+.npm
+
+# Production build intermediates
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+
+# Test & coverage
+coverage
+.vitest
+
+# Local env files
+.env
+.env.local
+.env.*.local
