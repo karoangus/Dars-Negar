@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="darsnegar-bridge" content="1.0" />
+  <title>قالب نمونه چالش استاندارد درس‌نگار</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: Vazirmatn, IRANSans, Tahoma, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.9;
+    }
+    .box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 28px;
+    }
+    button {
+      font: inherit;
+      background: #0f766e;
+      color: #fff;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>قالب خام چالش آموزشی</h1>
+    <p>این فایل یک قالب آماده برای ساخت چالش‌های جدید در پلتفرم <strong>درس‌نگار (DarsNegar)</strong> است. می‌توانید هر ساختار HTML، استایل CSS و منطق جاوااسکریپت دلخواه خود را در این فایل قرار دهید.</p>
+    <button id="completeBtn">ارسال نمونه نمره آزمایشی (۱۸ از ۲۰) به درس‌نگار</button>
+    <p id="msg" style="color:#0f766e;font-weight:700;margin-top:12px"></p>
+  </div>
+  <script>
+    function notifyHost(type, payload) {
+      window.parent.postMessage({
+        protocol: 'darsnegar-bridge',
+        version: '1.0',
+        type,
+        payload,
+        timestamp: Date.now()
+      }, '*');
+    }
+    notifyHost('CHALLENGE_READY', { title: document.title, questionCount: 5 });
+    document.getElementById('completeBtn').onclick = () => {
+      notifyHost('CHALLENGE_COMPLETED', {
+        score: 18,
+        maxScore: 20,
+        correctCount: 9,
+        wrongCount: 1,
+        unansweredCount: 0,
+        durationSeconds: 45
+      });
+      document.getElementById('msg').textContent = 'نتیجه از طریق پروتکل Bridge v1.0 ارسال شد.';
+    };
+  </script>
+</body>
+</html>
